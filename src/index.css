@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Outfit", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+}
+
+:root {
+  --primary: #C1FF72; /* Neon Lime */
+  --bg-deep: #080808;
+  --bg-surface: #121212;
+  --bg-card: #1A1A1A;
+  --border-dim: #1E1E1E;
+  --text-primary: #FFFFFF;
+  --text-secondary: #888888;
+  --text-muted: #555555;
+  --accent: #C1FF72;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-deep);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+}
+
+/* Glassmorphism & Cards */
+.glass-panel {
+  @apply bg-[#121212]/80 backdrop-blur-2xl border border-white/5;
+}
+
+.premium-card {
+  @apply bg-[#1A1A1A] border border-[#222] rounded-[2rem] p-6 transition-all duration-300 hover:border-[#333] hover:shadow-[0_10px_40px_-15px_rgba(0,0,0,0.5)];
+}
+
+/* Sidebar Item */
+.sidebar-item {
+  @apply flex items-center gap-3 px-4 py-2.5 rounded-xl text-sm font-bold transition-all cursor-pointer text-[#888] hover:text-white hover:bg-white/5;
+}
+
+.sidebar-item-active {
+  @apply bg-white/10 text-white border border-white/10 shadow-lg shadow-black/20;
+}
+
+/* Badge */
+.badge-lime {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#C1FF72]/10 text-[#C1FF72] rounded-full text-[10px] font-black uppercase tracking-widest border border-[#C1FF72]/20;
+}
+
+.badge-rose {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 bg-rose-500/10 text-rose-500 rounded-full text-[10px] font-black uppercase tracking-widest border border-rose-500/20;
+}
+
+/* Custom Scrollbar Premium */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #444;
+}
+
+/* Table Dark */
+.dark-table {
+  @apply w-full text-left border-separate border-spacing-0;
+}
+
+.dark-table-th {
+  @apply px-6 py-4 text-[10px] font-black text-[#555] uppercase tracking-widest border-b border-[#1E1E1E];
+}
+
+.dark-table-td {
+  @apply px-6 py-4 text-xs font-bold text-[#888] border-b border-[#1E1E1E] transition-colors;
+}
+
+.dark-table-row:hover .dark-table-td {
+  @apply bg-white/5 text-white;
+}
+
+/* Glow Effects */
+.glow-lime {
+  box-shadow: 0 0 30px -5px rgba(193, 255, 114, 0.3);
+}
+
+.text-glow-lime {
+  text-shadow: 0 0 15px rgba(193, 255, 114, 0.4);
+}
